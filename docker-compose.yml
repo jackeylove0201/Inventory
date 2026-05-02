@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: inventory_db_container
+    environment:
+      POSTGRES_USER: postgres      
+      POSTGRES_PASSWORD: truongyi247
+      POSTGRES_DB: Inventory        
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql
+
+  app:
+    build: .
+    container_name: inventory_app_container
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_USER=postgres      
+      - DB_HOST=db            
+      - DB_PASSWORD=truongyi247
+      - DB_NAME=Inventory   
+      - DB_PORT=5432
+    depends_on:
+      - db
